@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a1425">
 <meta name="description" content="第一人称同人游戏《雪夜回响》。在洋馆走过冬日午后与雪夜，探索乐园里的三层镜迷宫。含十三幕战斗与八项物理体验。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23f3d7a2' d='M26 2a21 21 0 1 0 20 25A17 17 0 0 1 26 2m8 3 2 8 8 2-8 2-2 8-2-8-8-2 8-2z'/%3E%3C/svg%3E">
-<link rel="preload" as="script" href="nocturne-88cb04d9403f6.js" integrity="sha384-eRO4T+ughFz98STBYLJgqH1Ma5kkYdr3mV0qnhsFjP4hAxq8D2AhLZhdjZGYTP5w" fetchpriority="high">
+<link rel="preload" as="script" href="nocturne-ae9ad304b3f1f.js" integrity="sha384-rSysksVARzQphPM3TIc1i1Ese+DKOti8q/LecilwrzDisEEwhPdWyJdPYcYNfpb9" fetchpriority="high">
 <style>
 :root{color-scheme:dark;--gold:#e9d3a4;--ice:#a8e5ff;--serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;--pad:clamp(18px,3vw,54px)}
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -30,17 +30,24 @@ svg{width:1.5em;height:1.5em;stroke:currentColor;stroke-width:1.45;fill:none;str
 h1,h2,p,h3{margin:0;font-weight:400}
 h1{margin:1.2vh 0;font:500 clamp(51px,5.35vw,100px)/1.25 var(--serif);letter-spacing:.065em;padding-left:.065em;color:#fffcf2;white-space:nowrap;text-shadow:0 0 1em rgba(150,212,255,.24)}
 .roman{font:normal clamp(10px,.95vw,17px) Georgia,"Times New Roman",serif;text-transform:uppercase;color:var(--gold);letter-spacing:.32em;padding-left:.32em}
-#chapter{display:flex;gap:1.1em;align-items:center;font:500 clamp(14px,1.24vw,23px) var(--serif);letter-spacing:.48em;color:#f7e8c1;margin:1.8vh 0 6.3vh}
+#chapter{display:flex;gap:1.1em;align-items:center;font:500 clamp(14px,1.24vw,23px) var(--serif);letter-spacing:.48em;color:#f7e8c1;margin:1.5vh 0 2.1vh}
 #chapter:before,#chapter:after{content:"";display:block;height:1px;width:4.8vw;background:linear-gradient(90deg,transparent,#c6b583)}
 #chapter:after{transform:rotate(180deg);margin-left:-.44em}
-#choices{display:grid;width:clamp(252px,19.4vw,346px);gap:1.16vh}
-.choose{position:relative;display:flex;height:clamp(48px,6.5vh,76px);justify-content:center;align-items:center;gap:1.1em;font:500 clamp(18px,1.42vw,25px) var(--serif);letter-spacing:.31em;color:#d0dcee;text-shadow:0 1px 4px #050b16;background:linear-gradient(90deg,transparent,#23334c45,transparent)}
-#start{height:clamp(61px,8.25vh,99px);letter-spacing:.31em}
-#start>span{margin-left:.31em}
-#start small{display:block;color:#abc6df;font:400 clamp(11px,.82vw,15px)/1.3 var(--sans);margin-top:.47em;letter-spacing:.11em}
-#start.sel small{color:#efdaa6}
-@media(max-height:620px),(max-aspect-ratio:1/1){#start{height:56px}#start small{margin-top:3px}}
-@media(max-height:395px){#menu #seal{display:none}#menu h1{font-size:33px}#menu .choose{height:36px}#menu #chapter{margin:1vh 0 2vh}#menu #start{height:49px}}
+#roamTip{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 2.8vh;padding:9px 16px 11px;border:1px solid #e6cf9b45;background:linear-gradient(90deg,transparent,#132341b8 18%,#132341b8 82%,transparent)}
+#roamTip.fresh{border-color:#f2d48f99;box-shadow:0 0 22px #cfa85b26}
+#roamTipLabel{font-size:12px;letter-spacing:.16em;color:#ecd7a6}
+#landmarks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.landmark{font:500 12.5px var(--serif);letter-spacing:.1em;color:#e5f2ff;padding:4px 11px;border:1px solid #b8d3f259;border-radius:99px;background:#0c1a34b8}
+.landmark:is(:hover,:focus-visible){color:#fff1c7;border-color:#f3d592;background:#4a3d28b5}
+#choices{display:grid;width:clamp(264px,20.5vw,360px);gap:1.05vh}
+.choose{position:relative;display:flex;height:clamp(46px,6.1vh,72px);justify-content:center;align-items:center;gap:1.1em;font:500 clamp(18px,1.42vw,25px) var(--serif);letter-spacing:.31em;color:#d0dcee;text-shadow:0 1px 4px #050b16;background:linear-gradient(90deg,transparent,#23334c45,transparent)}
+.choose.hero{height:clamp(58px,7.8vh,92px);letter-spacing:.28em}
+.choose.hero>span{margin-left:.28em;text-align:center}
+.choose.hero .heroLine{display:inline-flex;align-items:center;gap:.55em}
+.choose.hero small{display:block;color:#abc6df;font:400 clamp(11px,.8vw,14px)/1.3 var(--sans);margin-top:.42em;letter-spacing:.09em;margin-left:-.19em}
+.choose.hero.sel small{color:#efdaa6}
+@media(max-height:660px),(max-aspect-ratio:1/1){#roamTip{margin-bottom:1.5vh;padding:6px 10px}.choose.hero{height:54px}.choose.hero small{margin-top:2px}}
+@media(max-height:430px){#menu #seal,#roamTip{display:none}#menu h1{font-size:33px}#menu .choose{height:35px}#menu #chapter{margin:.8vh 0 1.5vh}#menu .choose.hero{height:46px}}
 .choose svg{width:1.27em;height:1.27em;stroke-width:1.22;color:#c1cde6}
 .choose:before,.choose:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,#98b8d648 48%,transparent)}
 .choose:after{bottom:auto;top:0;opacity:0}
@@ -104,10 +111,12 @@ kbd{display:inline-block;font:13px Georgia,var(--sans);padding:4px 7px;line-heig
 @keyframes float{to{opacity:0;transform:translateY(-45px)}}
 #overlay,#loading{z-index:6;display:grid;place-items:center;background:#03091bc4;backdrop-filter:blur(7px)}
 #loading{z-index:10;background:#0d1530;font:20px var(--serif);color:var(--gold);letter-spacing:.2em;padding:35px;text-align:center}
-.dialog{touch-action:pan-y;position:relative;max-width:92vw;max-height:90vh;overflow:auto;width:450px;padding:clamp(26px,4.3vh,64px) clamp(20px,3.7vw,60px);text-align:center;border:1px solid #bfae86a8;background:linear-gradient(145deg,#192842fa,#101b33fb 46%,#0b132bfb);outline:1px solid #dbc39349;outline-offset:5px;box-shadow:0 1em 5em #06091b}
-.dialog h2{font:500 33px var(--serif);letter-spacing:.2em;color:#fff2d3;margin:9px 0 24px;padding-left:.2em}
-#info{font:15px/2 var(--sans);color:#c1cee4;white-space:pre-line;margin-bottom:18px}
-.dialog .flat{border:1px solid #a0b4d080;display:block;width:100%;padding:12px 10px;margin:10px auto 0;letter-spacing:.18em;font:500 17px var(--serif)}
+.dialog{touch-action:pan-y;position:relative;max-width:92vw;max-height:90vh;overflow:auto;width:456px;padding:clamp(20px,3.4vh,44px) clamp(20px,3.4vw,52px);text-align:center;border:1px solid #bfae86a8;background:linear-gradient(145deg,#192842fa,#101b33fb 46%,#0b132bfb);outline:1px solid #dbc39349;outline-offset:5px;box-shadow:0 1em 5em #06091b}
+.dialog h2{font:500 31px var(--serif);letter-spacing:.2em;color:#fff2d3;margin:7px 0 18px;padding-left:.2em}
+#info{font:15px/1.85 var(--sans);color:#c1cee4;white-space:pre-line;margin-bottom:14px}
+.dialog .flat{border:1px solid #a0b4d080;display:block;width:100%;padding:10px 10px;margin:8px auto 0;letter-spacing:.16em;font:500 16px var(--serif)}
+.dialog .flat.roamAccent{border-color:#e9cd8ca8;color:#ffeab8;background:linear-gradient(90deg,#3d35224d,#6e593059 50%,#3d35224d)}
+.dialog .flat.roamAccent:hover{background:#9c7f466b;border-color:#ffe09e}
 .dialog .flat:hover,.dialog .main{color:#ffefbd;border-color:#f1d794;background:#a48c5236}
 .dialog .main:hover{background:#d2b47752}
 #guide{width:736px;overscroll-behavior:contain;scrollbar-color:#6a829f #14223a;scrollbar-width:thin;padding-block:clamp(20px,3vh,34px)}
@@ -191,7 +200,10 @@ kbd{display:inline-block;font:13px Georgia,var(--sans);padding:4px 7px;line-heig
 #places{width:min(930px,92vw);padding:clamp(17px,3.5vh,40px) clamp(16px,3vw,46px);overflow:auto;scrollbar-width:thin}
 #where{font:400 clamp(24px,3vw,36px) var(--serif);margin:9px 0 20px;letter-spacing:.2em}
 #destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 25px;text-align:left}
-#destinations h3{grid-column:1/-1;font:400 19px var(--serif);color:var(--gold);margin:20px auto 5px}
+#destinations h3{grid-column:1/-1;font:400 17px var(--serif);letter-spacing:.14em;color:var(--gold);margin:14px auto 3px}
+#destinations h3:first-child{margin-top:2px}
+#destinations .picture.featured{border-color:#f0cf8b78;box-shadow:inset 0 0 22px #cfa6591f}
+.badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:1px 7px;font:500 11px/1.45 var(--sans);letter-spacing:.08em;color:#ffe7ad;border:1px solid #efd08e8c;border-radius:99px;background:#3a2f1ec9}
 .dest{min-height:clamp(48px,7.5vh,85px);display:flex;align-items:center;border-bottom:1px solid #dee6f726;background:linear-gradient(90deg,#3b547233,transparent);text-align:left;padding:5px 11px}
 .dest em{font:italic 19px Georgia,serif;color:#dac089;margin-right:16px;min-width:28px;text-align:center}
 .dest span{font:500 clamp(16px,1.4vw,22px) var(--serif);letter-spacing:.084em}
@@ -394,8 +406,13 @@ html[lang="en"] #titleArea{width:min(560px,92vw)}
 html[lang="en"] #titleArea h1{font-size:clamp(30px,3.7vw,48px);letter-spacing:.08em;line-height:1.15;white-space:normal}
 html[lang="en"] #titleArea .roman{display:none}
 html[lang="en"] #chapter{letter-spacing:.16em;text-transform:uppercase;font-size:13px}
-html[lang="en"] .choose{font-size:15px;letter-spacing:.05em;padding:12px 22px;gap:10px;white-space:nowrap}
-html[lang="en"] #start small{font-size:11.5px;letter-spacing:.06em}
+html[lang="en"] .choose{font-size:15px;letter-spacing:.05em;padding:10px 20px;gap:10px;white-space:nowrap}
+html[lang="en"] .choose.hero{padding:10px 18px}
+html[lang="en"] .choose.hero>span{margin-left:0}
+html[lang="en"] .choose.hero small{font-size:11.5px;letter-spacing:.04em;margin-left:0}
+html[lang="en"] #roamTipLabel{letter-spacing:.06em;font-size:11.5px}
+html[lang="en"] .landmark{font-family:Georgia,serif;letter-spacing:.03em;font-size:12px}
+html[lang="en"] .badge{letter-spacing:.03em;font-size:10.5px}
 html[lang="en"] #menuFoot{letter-spacing:.04em;font-size:12.5px}
 html[lang="en"] #top #langToggle{width:auto;padding:0 11px;border-radius:20px;font-size:12px;letter-spacing:.04em}
 html[lang="en"] #hotbar{gap:10px}
@@ -476,10 +493,18 @@ html[lang="en"] #tabs button{letter-spacing:.04em;font-size:13.5px}
     <h1>雪夜回响</h1>
     <p class="roman">Snowfall Nocturne</p>
     <p id="chapter">久远寺洋馆</p>
+    <div id="roamTip">
+      <span id="roamTipLabel">✦ 三座可自由探索的立体场景 · 点击直达</span>
+      <div id="landmarks">
+        <button type="button" class="landmark" data-go="inside">洋馆三层</button>
+        <button type="button" class="landmark" data-go="fair">社木游乐园</button>
+        <button type="button" class="landmark" data-go="mirror">镜之馆</button>
+      </div>
+    </div>
     <div id="choices">
-      <button class="choose sel" id="start"><i></i><span><span id="startText">开始故事</span><small id="startScene">01　目击者</small></span><i></i></button>
+      <button class="choose hero sel" id="roam"><i></i><span><span class="heroLine"><svg><use href="#compass"/></svg><span>自由漫游</span></span><small id="roamSub">洋馆三层 · 游乐园 · 镜之馆</small></span><i></i></button>
+      <button class="choose hero" id="start"><i></i><span><span id="startText">开始故事</span><small id="startScene">01　目击者</small></span><i></i></button>
       <button class="choose" id="battle"><i></i><svg><use href="#star"/></svg>战斗章节<i></i></button>
-      <button class="choose" id="roam"><i></i><svg><use href="#compass"/></svg>自由漫游<i></i></button>
       <button class="choose" id="help"><i></i><svg><use href="#book"/></svg>魔术手册<i></i></button>
     </div>
   </div>
@@ -519,7 +544,7 @@ html[lang="en"] #tabs button{letter-spacing:.04em;font-size:13.5px}
   </section>
   <section id="dialog" class="dialog">
     <div class="roman" id="small"></div><h2 id="heading"></h2><div id="info"></div>
-    <button class="flat main" id="next" hidden>下一幕</button><button class="flat" id="change">选择地点</button><button class="flat main" id="resume">继续游戏</button><button class="flat" id="restart">重新挑战</button><button class="flat" id="renew" hidden>复原当前场景　Z</button><button class="flat" id="aimMode" hidden>切换地形瞄准　X</button><button class="flat" id="pausePrefs">画面与操作设置　O</button><button class="flat" id="manual">魔术手册</button><button class="flat" id="home">返回标题</button>
+    <button class="flat main" id="next" hidden>下一幕</button><button class="flat roamAccent" id="roamScene" hidden>漫游此场景</button><button class="flat roamAccent" id="goRoam" hidden>自由漫游 · 探索洋馆与游乐园</button><button class="flat" id="change">选择地点</button><button class="flat main" id="resume">继续游戏</button><button class="flat" id="restart">重新挑战</button><button class="flat" id="renew" hidden>复原当前场景　Z</button><button class="flat" id="aimMode" hidden>切换地形瞄准　X</button><button class="flat" id="pausePrefs">画面与操作设置　O</button><button class="flat" id="manual">魔术手册</button><button class="flat" id="home">返回标题</button>
   </section>
   <section class="dialog" id="settings" hidden aria-labelledby="settingsTitle">
     <div class="roman">Preferences</div><h2 id="settingsTitle">画面与操作</h2>
@@ -593,6 +618,6 @@ html[lang="en"] #tabs button{letter-spacing:.04em;font-size:13.5px}
  setTimeout(()=>{if(!failed)alternate(en?'Loading — first launch may take a moment…':'正在加载，首次进入可能需要一点时间')},11000);
 })();
 </script>
-<script defer src="nocturne-88cb04d9403f6.js" integrity="sha384-eRO4T+ughFz98STBYLJgqH1Ma5kkYdr3mV0qnhsFjP4hAxq8D2AhLZhdjZGYTP5w" fetchpriority="high" onerror="window.snowfallRetry()"></script>
+<script defer src="nocturne-ae9ad304b3f1f.js" integrity="sha384-rSysksVARzQphPM3TIc1i1Ese+DKOti8q/LecilwrzDisEEwhPdWyJdPYcYNfpb9" fetchpriority="high" onerror="window.snowfallRetry()"></script>
 </body>
 </html>
